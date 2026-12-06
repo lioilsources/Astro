@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import 'l10n/app_localizations.dart';
 import 'state.dart';
 import 'ui/ask_screen.dart';
+import 'ui/format.dart';
 import 'ui/glossary_screen.dart';
 import 'ui/onboarding_screen.dart';
 import 'ui/people_screen.dart';
@@ -16,11 +18,13 @@ ThemeData _theme(Brightness b) {
   return ThemeData(colorScheme: scheme, useMaterial3: true);
 }
 
-class AstroApp extends StatelessWidget {
+class AstroApp extends ConsumerWidget {
   const AstroApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final chosen = ref.watch(settingsProvider.select((s) => s.value?.language));
+    return MaterialApp(
         onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),
@@ -31,9 +35,16 @@ class AstroApp extends StatelessWidget {
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('cs'),
+        locale: chosen == null ? null : Locale(chosen),
+        localeListResolutionCallback: (system, _) => resolveAppLocale(chosen, system),
+        builder: (c, child) {
+          // Plain date helpers (fmtDate) read the default locale.
+          Intl.defaultLocale = Localizations.localeOf(c).toLanguageTag();
+          return child!;
+        },
         home: const _Root(),
       );
+  }
 }
 
 class _Root extends ConsumerWidget {

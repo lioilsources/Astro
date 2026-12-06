@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/profile.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/people_events.dart';
+import 'format.dart';
 import 'person_screen.dart';
 
 /// A sourced catalog record (Prompts/KATALOG-osobnosti.md). Only records with a source ship.
@@ -178,7 +179,7 @@ class _PersonTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final b = p.profile.birth;
     final m = b.moment;
-    final date = '${m.day}. ${m.month}. ${m.year}${m.hour != null ? ', ${m.hour}:${m.minute.toString().padLeft(2, '0')}' : ''}';
+    final date = fmtBirth(m.year, m.month, m.day, m.hour, m.minute);
     final icon = switch (p.reliability) {
       'AA' || 'A' => Icon(Icons.verified_outlined, color: scheme.primary),
       'B' => Icon(Icons.info_outline, color: scheme.tertiary),

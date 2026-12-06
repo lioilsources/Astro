@@ -449,6 +449,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get shadowTitle => 'Stinná stránka';
 
   @override
+  String get pdfFullReadingNote =>
+      'Úplný výklad bez filtru, včetně stinných stránek a těžkých témat. Jde o tradiční výklad postavení, ne o předpověď.';
+
+  @override
+  String get settingsLanguage => 'Jazyk';
+
+  @override
+  String get languageSystem => 'Podle systému';
+
+  @override
+  String get contentLanguageNote => 'Výklady jsou zatím jen v češtině.';
+
+  @override
   String hiddenPassages(int count, Object topics) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -463,6 +476,10 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get helpLink =>
       'Potřebuješ si promluvit? Linka první psychické pomoci 116 123, nonstop, zdarma a anonymně';
+
+  @override
+  String get helpLinkGeneric =>
+      'Potřebuješ si promluvit? Obrať se na krizovou linku ve své zemi.';
 
   @override
   String get traditionNote =>

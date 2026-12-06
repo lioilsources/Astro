@@ -49,7 +49,7 @@ class _ProfileTile extends ConsumerWidget {
     return ListTile(
       leading: CircleAvatar(child: Text(signGlyph[sun.sign.index], style: glyphStyle.copyWith(fontSize: 20))),
       title: Text(profile.name),
-      subtitle: Text('${m.day}. ${m.month}. ${m.year}${m.hour != null ? ' ${two(m.hour!)}:${two(m.minute ?? 0)}' : ''}'
+      subtitle: Text('${fmtBirth(m.year, m.month, m.day, m.hour, m.minute)}'
           '${profile.birth.placeName != null ? ', ${profile.birth.placeName}' : ''}'),
       trailing: Text(l.sign(sun.sign)),
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ChartScreen(profile))),

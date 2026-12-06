@@ -15,6 +15,9 @@ class AppSettings {
   /// Void-of-course Moon from the seven traditional planets only (plan 10.2).
   final bool vocTraditional;
 
+  /// UI language code (`cs`, `en`, …); null follows the system.
+  final String? language;
+
   const AppSettings({
     this.hiddenTopics = const {},
     this.hideShadow = false,
@@ -23,6 +26,7 @@ class AppSettings {
     this.tightOrbs = false,
     this.trueNode = false,
     this.vocTraditional = false,
+    this.language,
   });
 
   bool get gentle => hiddenTopics.length == hardTopics.length;
@@ -36,6 +40,8 @@ class AppSettings {
     bool? tightOrbs,
     bool? trueNode,
     bool? vocTraditional,
+    String? language,
+    bool clearLanguage = false,
   }) =>
       AppSettings(
         hiddenTopics: hiddenTopics ?? this.hiddenTopics,
@@ -45,6 +51,7 @@ class AppSettings {
         tightOrbs: tightOrbs ?? this.tightOrbs,
         trueNode: trueNode ?? this.trueNode,
         vocTraditional: vocTraditional ?? this.vocTraditional,
+        language: clearLanguage ? null : (language ?? this.language),
       );
 
   ChartOptions chartOptions(HouseSystem? profileSystem) => ChartOptions(
@@ -64,6 +71,7 @@ class AppSettings {
       tightOrbs: p.getBool('tightOrbs') ?? false,
       trueNode: p.getBool('trueNode') ?? false,
       vocTraditional: p.getBool('vocTraditional') ?? false,
+      language: p.getString('language'),
     );
   }
 
@@ -80,5 +88,10 @@ class AppSettings {
     await p.setBool('tightOrbs', tightOrbs);
     await p.setBool('trueNode', trueNode);
     await p.setBool('vocTraditional', vocTraditional);
+    if (language == null) {
+      await p.remove('language');
+    } else {
+      await p.setString('language', language!);
+    }
   }
 }

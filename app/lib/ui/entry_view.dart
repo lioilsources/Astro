@@ -169,19 +169,29 @@ class HelpLink extends StatelessWidget {
   const HelpLink({super.key});
   static final phone = Uri(scheme: 'tel', path: '116123');
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: () => launchUrl(phone),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Text(
-        AppLocalizations.of(context).helpLink,
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-          decoration: TextDecoration.underline,
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    // The number only works in Czechia; other languages get a generic pointer.
+    if (Localizations.localeOf(context).languageCode != 'cs') {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(l.helpLinkGeneric, style: Theme.of(context).textTheme.bodySmall),
+      );
+    }
+    return InkWell(
+      onTap: () => launchUrl(phone),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(
+          l.helpLink,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.primary,
+            decoration: TextDecoration.underline,
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Opens one text in a bottom sheet.

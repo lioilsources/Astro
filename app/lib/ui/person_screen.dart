@@ -13,7 +13,7 @@ import 'entry_view.dart';
 import 'format.dart';
 import 'people_screen.dart';
 
-String _date(CatalogEvent e) => '${e.day}. ${e.month}. ${e.year}';
+String _date(CatalogEvent e) => fmtYmd(e.year, e.month, e.day);
 
 String _num(double v, int digits) => v.toStringAsFixed(digits).replaceAll('.', ',');
 
@@ -43,7 +43,7 @@ class PersonScreen extends StatelessWidget {
       appBar: AppBar(title: Text(person.name)),
       body: ListView(children: [
         ListTile(
-          title: Text('${m.day}. ${m.month}. ${m.year}${m.hour != null ? ', ${m.hour}:${two(m.minute ?? 0)}' : ''} · ${b.placeName ?? ''}'),
+          title: Text('${fmtBirth(m.year, m.month, m.day, m.hour, m.minute)} · ${b.placeName ?? ''}'),
           subtitle: Text('${l.reliability}: ${l.reliabilityBadge(person.reliability)}\n${l.source}: ${person.sourceNote}'),
           isThreeLine: true,
         ),

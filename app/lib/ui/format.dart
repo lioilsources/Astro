@@ -1,5 +1,6 @@
 import 'package:astro_core/astro_core.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../l10n/app_localizations.dart';
 
@@ -14,6 +15,23 @@ const aspectGlyph = {
   AspectType.conjunction: '☌', AspectType.sextile: '⚹', AspectType.square: '□', AspectType.trine: '△',
   AspectType.opposition: '☍', AspectType.quincunx: '⚻',
 };
+
+/// UI languages, each named in itself.
+const languageNames = {
+  'cs': 'Čeština', 'en': 'English', 'de': 'Deutsch', 'fr': 'Français',
+  'it': 'Italiano', 'pt': 'Português', 'es': 'Español',
+};
+
+/// Picks the UI locale: the user's choice, else the system language if
+/// supported (Slovak reads Czech), else English.
+Locale resolveAppLocale(String? chosen, List<Locale>? system) {
+  if (chosen != null && languageNames.containsKey(chosen)) return Locale(chosen);
+  for (final l in system ?? const <Locale>[]) {
+    if (languageNames.containsKey(l.languageCode)) return Locale(l.languageCode);
+    if (l.languageCode == 'sk') return const Locale('cs');
+  }
+  return const Locale('en');
+}
 
 extension Names on AppLocalizations {
   String body(Body b) => bodyName(b.name);
@@ -32,6 +50,14 @@ String lonLabel(AppLocalizations l, double lon) => '${formatInSign(lon)} ${l.sig
 DateTime localOfJd(double jd) => dateTimeUtcFromJd(jd).toLocal();
 
 String two(int v) => v.toString().padLeft(2, '0');
-String fmtDate(DateTime d) => '${d.day}. ${d.month}. ${d.year}';
+/// Numeric date in the current locale (`Intl.defaultLocale`, set by the app).
+String fmtDate(DateTime d) => DateFormat.yMd().format(d);
+
+/// Calendar date given as parts, e.g. a birth date without a time.
+String fmtYmd(int year, int month, int day) => fmtDate(DateTime(year, month, day));
+
+/// Birth date with an optional time: "14. 5. 1316, 12:05".
+String fmtBirth(int year, int month, int day, int? hour, int? minute) =>
+    '${fmtYmd(year, month, day)}${hour != null ? ', ${two(hour)}:${two(minute ?? 0)}' : ''}';
 String fmtTime(DateTime d) => '${two(d.hour)}:${two(d.minute)}';
 String fmtDateTime(DateTime d) => '${fmtDate(d)} ${fmtTime(d)}';

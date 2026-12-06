@@ -6,6 +6,8 @@ import 'package:astro/ui/chart/chart_screen.dart';
 import 'package:astro/ui/chart/transits_tab.dart';
 import 'package:astro/ui/chart/tables_tab.dart';
 import 'package:astro/ui/chart/time_tab.dart';
+import 'package:astro/ui/format.dart';
+import 'package:astro/ui/onboarding_screen.dart';
 import 'package:astro_core/astro_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,11 +49,27 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({'onboardingDone': true}));
 
   testWidgets('onboarding offers both modes', (t) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'language': 'cs'});
     await t.pumpWidget(ProviderScope(overrides: [profilesProvider.overrideWith(_FakeProfiles.new)], child: const AstroApp()));
     await t.pumpAndSettle();
     expect(find.text('Zobrazovat všechno'), findsOneWidget);
     expect(find.text('Zapnout šetrný režim'), findsOneWidget);
+  });
+
+  testWidgets('chosen language drives the UI and dates', (t) async {
+    SharedPreferences.setMockInitialValues({'language': 'de'});
+    await t.pumpWidget(ProviderScope(overrides: [profilesProvider.overrideWith(_FakeProfiles.new)], child: const AstroApp()));
+    await t.pumpAndSettle();
+    final ctx = t.element(find.byType(OnboardingScreen));
+    expect(Localizations.localeOf(ctx).languageCode, 'de');
+    expect(fmtDate(DateTime(2026, 12, 6)), '6.12.2026');
+  });
+
+  test('locale resolution', () {
+    expect(resolveAppLocale('fr', const [Locale('cs')]), const Locale('fr'));
+    expect(resolveAppLocale(null, const [Locale('pt', 'BR')]), const Locale('pt'));
+    expect(resolveAppLocale(null, const [Locale('sk')]), const Locale('cs'));
+    expect(resolveAppLocale(null, const [Locale('ja')]), const Locale('en'));
   });
 
   testWidgets('chart screen renders overview, tables and reading', (t) async {

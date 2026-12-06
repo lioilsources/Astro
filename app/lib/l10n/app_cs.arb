@@ -256,6 +256,10 @@
   }
  },
  "shadowTitle": "Stinná stránka",
+ "pdfFullReadingNote": "Úplný výklad bez filtru, včetně stinných stránek a těžkých témat. Jde o tradiční výklad postavení, ne o předpověď.",
+ "settingsLanguage": "Jazyk",
+ "languageSystem": "Podle systému",
+ "contentLanguageNote": "Výklady jsou zatím jen v češtině.",
  "hiddenPassages": "Skryto: {count, plural, =1{1 pasáž} few{{count} pasáže} other{{count} pasáží}} ({topics})",
  "@hiddenPassages": {
   "placeholders": {
@@ -266,6 +270,7 @@
   }
  },
  "helpLink": "Potřebuješ si promluvit? Linka první psychické pomoci 116 123, nonstop, zdarma a anonymně",
+ "helpLinkGeneric": "Potřebuješ si promluvit? Obrať se na krizovou linku ve své zemi.",
  "traditionNote": "Tradiční výklad postavení, ne tvrzení o konkrétní osobě.",
  "shareFull": "Sdílet celý výklad (PDF)",
  "oneSentence": "Jednou větou",

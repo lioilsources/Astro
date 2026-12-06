@@ -45,6 +45,18 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const Divider(),
         ListTile(
+          title: Text(l.settingsLanguage),
+          subtitle: Localizations.localeOf(context).languageCode == 'cs' ? null : Text(l.contentLanguageNote),
+          trailing: DropdownButton<String?>(
+            value: s.language,
+            items: [
+              DropdownMenuItem(value: null, child: Text(l.languageSystem)),
+              for (final e in languageNames.entries) DropdownMenuItem(value: e.key, child: Text(e.value)),
+            ],
+            onChanged: (v) => n.change((x) => v == null ? x.copyWith(clearLanguage: true) : x.copyWith(language: v)),
+          ),
+        ),
+        ListTile(
           title: Text(l.settingsHouses),
           trailing: DropdownButton<HouseSystem?>(
             value: s.defaultHouseSystem,

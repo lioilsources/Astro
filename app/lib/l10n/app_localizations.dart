@@ -6,6 +6,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_cs.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_pt.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,7 +98,15 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('cs')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('cs'),
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('it'),
+    Locale('pt'),
+  ];
 
   /// No description provided for @appTitle.
   ///
@@ -742,6 +756,30 @@ abstract class AppLocalizations {
   /// **'Stinná stránka'**
   String get shadowTitle;
 
+  /// No description provided for @pdfFullReadingNote.
+  ///
+  /// In cs, this message translates to:
+  /// **'Úplný výklad bez filtru, včetně stinných stránek a těžkých témat. Jde o tradiční výklad postavení, ne o předpověď.'**
+  String get pdfFullReadingNote;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jazyk'**
+  String get settingsLanguage;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In cs, this message translates to:
+  /// **'Podle systému'**
+  String get languageSystem;
+
+  /// No description provided for @contentLanguageNote.
+  ///
+  /// In cs, this message translates to:
+  /// **'Výklady jsou zatím jen v češtině.'**
+  String get contentLanguageNote;
+
   /// No description provided for @hiddenPassages.
   ///
   /// In cs, this message translates to:
@@ -753,6 +791,12 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Potřebuješ si promluvit? Linka první psychické pomoci 116 123, nonstop, zdarma a anonymně'**
   String get helpLink;
+
+  /// No description provided for @helpLinkGeneric.
+  ///
+  /// In cs, this message translates to:
+  /// **'Potřebuješ si promluvit? Obrať se na krizovou linku ve své zemi.'**
+  String get helpLinkGeneric;
 
   /// No description provided for @traditionNote.
   ///
@@ -2896,8 +2940,15 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['cs'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'cs',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'pt',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2908,6 +2959,18 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'cs':
       return AppLocalizationsCs();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'pt':
+      return AppLocalizationsPt();
   }
 
   throw FlutterError(
