@@ -5,6 +5,7 @@ import '../data/profile.dart';
 import '../data/pairs.dart';
 import '../l10n/app_localizations.dart';
 import '../pair_state.dart';
+import '../review_moments.dart';
 import '../state.dart';
 import 'chart/chart_screen.dart';
 import 'format.dart';
@@ -52,7 +53,11 @@ class _ProfileTile extends ConsumerWidget {
       subtitle: Text('${m.day}. ${m.month}. ${m.year}${m.hour != null ? ' ${two(m.hour!)}:${two(m.minute ?? 0)}' : ''}'
           '${profile.birth.placeName != null ? ', ${profile.birth.placeName}' : ''}'),
       trailing: Text(l.sign(sun.sign)),
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ChartScreen(profile))),
+      onTap: () async {
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => ChartScreen(profile)));
+        // Back from the chart: a natural break, never in the middle of a reading.
+        reviewSuccess('chart_read');
+      },
       onLongPress: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileForm(existing: profile))),
     );
   }

@@ -2,9 +2,11 @@ import 'package:astro_core/astro_core.dart';
 import 'package:astro_core/content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 
 import '../data/settings.dart';
 import '../l10n/app_localizations.dart';
+import '../review_moments.dart';
 import '../state.dart';
 import 'entry_view.dart';
 import 'format.dart';
@@ -65,6 +67,13 @@ class SettingsScreen extends ConsumerWidget {
         const Divider(),
         const ReminderTile(),
         const Divider(),
+        // Opens the store page, never the native review dialog.
+        if (canOpenStorePage)
+          ListTile(
+            leading: const Icon(Icons.rate_review_outlined),
+            title: Text(l.rateApp),
+            onTap: Ol1nLiveOps.review.openStorePage,
+          ),
         ListTile(
           title: Text(l.settingsAbout),
           onTap: () => showDialog<void>(
