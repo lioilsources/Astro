@@ -2373,4 +2373,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String hardPassageTitle(Object topics) {
     return 'Těžké téma: $topics';
   }
+
+  @override
+  String get rateApp => 'Ohodnotit appku';
 }

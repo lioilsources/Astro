@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../logic/filter.dart';
 import '../state.dart';
+import '../review_moments.dart';
 import 'format.dart';
 
 /// Renders one text with its three layers under the user's filter.
@@ -170,7 +171,11 @@ class HelpLink extends StatelessWidget {
   static final phone = Uri(scheme: 'tel', path: '116123');
   @override
   Widget build(BuildContext context) => InkWell(
-    onTap: () => launchUrl(phone),
+    onTap: () {
+      // Someone who needs the help line must not be asked for stars.
+      reviewNegative('help_line');
+      launchUrl(phone);
+    },
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Text(
