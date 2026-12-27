@@ -14,6 +14,7 @@ import 'reading_tab.dart';
 import 'stars_view.dart';
 import 'tables_tab.dart';
 import 'time_tab.dart';
+import '../../telemetry.dart';
 
 class ChartScreen extends ConsumerWidget {
   final Profile profile;
@@ -43,15 +44,15 @@ class ChartScreen extends ConsumerWidget {
               IconButton(
                 tooltip: l.journalTitle,
                 icon: const Icon(Icons.event_note_outlined),
-                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => JournalScreen(current, chart))),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/journal'), builder: (_) => JournalScreen(current, chart))),
               ),
             if (current.catalogId == null)
               IconButton(
                 icon: const Icon(Icons.edit_outlined),
-                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileForm(existing: current))),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/profile_form'), builder: (_) => ProfileForm(existing: current))),
               ),
           ],
-          bottom: TabBar(isScrollable: true, tabs: [
+          bottom: TabBar(isScrollable: true, onTap: chartTab, tabs: [
             Tab(text: l.tabOverview),
             Tab(text: l.tabTables),
             Tab(text: l.tabReading),

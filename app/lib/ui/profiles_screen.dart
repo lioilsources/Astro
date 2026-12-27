@@ -11,6 +11,7 @@ import 'chart/chart_screen.dart';
 import 'format.dart';
 import 'profile_form.dart';
 import 'synastry/synastry_screen.dart';
+import '../telemetry.dart';
 
 class ProfilesScreen extends ConsumerWidget {
   const ProfilesScreen({super.key});
@@ -22,7 +23,7 @@ class ProfilesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.navProfiles)),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileForm())),
+        onPressed: () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/profile_form'), builder: (_) => const ProfileForm())),
         icon: const Icon(Icons.add),
         label: Text(l.addProfile),
       ),
@@ -54,11 +55,12 @@ class _ProfileTile extends ConsumerWidget {
           '${profile.birth.placeName != null ? ', ${profile.birth.placeName}' : ''}'),
       trailing: Text(l.sign(sun.sign)),
       onTap: () async {
-        await Navigator.push(context, MaterialPageRoute(builder: (_) => ChartScreen(profile)));
+        chartOpened(ChartFrom.profiles);
+        await Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/chart'), builder: (_) => ChartScreen(profile)));
         // Back from the chart: a natural break, never in the middle of a reading.
         reviewSuccess('chart_read');
       },
-      onLongPress: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ProfileForm(existing: profile))),
+      onLongPress: () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/profile_form'), builder: (_) => ProfileForm(existing: profile))),
     );
   }
 }
@@ -80,7 +82,7 @@ class _PairsSection extends ConsumerWidget {
         child: Row(children: [
           Expanded(child: Text(l.pairsTitle, style: Theme.of(context).textTheme.titleMedium)),
           TextButton.icon(
-            onPressed: profiles.length < 2 ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SynastryScreen())),
+            onPressed: profiles.length < 2 ? null : () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/synastry'), builder: (_) => const SynastryScreen())),
             icon: const Icon(Icons.add),
             label: Text(l.pairAdd),
           ),
@@ -91,10 +93,16 @@ class _PairsSection extends ConsumerWidget {
           leading: const Icon(Icons.compare_arrows),
           title: Text(l.synastryPairTitle(byId[p.firstId]!.name, byId[p.secondId]!.name)),
           subtitle: Text(l.relationshipName(p.relationship.name)),
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => SynastryResultScreen(byId[p.firstId]!, byId[p.secondId]!, p.relationship)),
-          ),
+          onTap: () {
+            synastryOpened(saved: true);
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                settings: const RouteSettings(name: '/synastry_result'),
+                builder: (_) => SynastryResultScreen(byId[p.firstId]!, byId[p.secondId]!, p.relationship),
+              ),
+            );
+          },
           onLongPress: () async {
             final name = l.synastryPairTitle(byId[p.firstId]!.name, byId[p.secondId]!.name);
             final ok = await showDialog<bool>(

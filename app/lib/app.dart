@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'l10n/app_localizations.dart';
 import 'state.dart';
+import 'telemetry.dart';
 import 'ui/ask_screen.dart';
 import 'ui/glossary_screen.dart';
 import 'ui/onboarding_screen.dart';
@@ -19,6 +20,8 @@ ThemeData _theme(Brightness b) {
 class AstroApp extends StatelessWidget {
   const AstroApp({super.key});
 
+  static final _observer = AstroNavigatorObserver();
+
   @override
   Widget build(BuildContext context) => MaterialApp(
         onGenerateTitle: (c) => AppLocalizations.of(c).appTitle,
@@ -32,6 +35,7 @@ class AstroApp extends StatelessWidget {
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('cs'),
+        navigatorObservers: [_observer],
         home: const _Root(),
       );
 }
@@ -60,6 +64,18 @@ class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
 
   @override
+  void initState() {
+    super.initState();
+    // After onboarding the home route shows the first tab.
+    showHome(kHomeTabs[_tab]);
+  }
+
+  void _select(int i) {
+    setState(() => _tab = i);
+    showHome(kHomeTabs[i]);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     const pages = [ProfilesScreen(), PeopleScreen(), AskScreen(), GlossaryScreen(), SettingsScreen()];
@@ -67,7 +83,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: IndexedStack(index: _tab, children: pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: _select,
         destinations: [
           NavigationDestination(icon: const Icon(Icons.people_outline), label: l.navProfiles),
           NavigationDestination(icon: const Icon(Icons.star_outline), label: l.navPeople),

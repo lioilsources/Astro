@@ -3,6 +3,7 @@ import 'package:astro_core/content.dart';
 import 'package:astro_core/journal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../../data/places.dart' show fold;
 import '../../data/profile.dart';
@@ -52,6 +53,7 @@ class _RatingFormState extends ConsumerState<RatingForm> {
       await ref
           .read(journalProvider(widget.profile.id).notifier)
           .rate(widget.chart, day: widget.day, rating: _rating, tags: _tags, note: _note.text, corrects: widget.corrects);
+      Telemetry.feature('journal_rate');
       if (mounted) Navigator.pop(context);
     } on LogRuleError catch (e) {
       setState(() => _error = e.message);

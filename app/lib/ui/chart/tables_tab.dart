@@ -2,6 +2,7 @@ import 'package:astro_core/astro_core.dart';
 import 'package:astro_core/content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../../data/content_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -81,7 +82,10 @@ class _TablesTabState extends ConsumerState<TablesTab> {
               ),
             ),
             TextButton(
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HouseCompareScreen(c))),
+              onPressed: () {
+                Telemetry.feature('house_compare');
+                Navigator.push(context, MaterialPageRoute(builder: (_) => HouseCompareScreen(c)));
+              },
               child: Text(l.compareSystems),
             ),
           ]),

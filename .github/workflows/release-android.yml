@@ -50,6 +50,8 @@ jobs:
           NEW="${BASE}+${{ github.run_number }}"
           sed -i -E "s/^version: .*/version: ${NEW}/" pubspec.yaml
           echo "Build version: ${NEW}"
+          # The version the app reports (review prompt, anonymous statistics).
+          echo "APP_VERSION=${BASE}" >> "$GITHUB_ENV"
 
       - name: Create keystore and key.properties
         env:
@@ -63,11 +65,11 @@ jobs:
 
       - name: Build release AAB
         working-directory: app
-        run: flutter build appbundle --release
+        run: flutter build appbundle --release --dart-define=APP_VERSION=${{ env.APP_VERSION }} --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Build release APK
         working-directory: app
-        run: flutter build apk --release
+        run: flutter build apk --release --dart-define=APP_VERSION=${{ env.APP_VERSION }} --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Verify APK signing certificate
         run: |

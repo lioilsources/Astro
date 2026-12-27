@@ -10,6 +10,7 @@ import '../state.dart';
 import 'chart/chart_screen.dart';
 import 'entry_view.dart';
 import 'format.dart';
+import '../telemetry.dart';
 
 /// "Najdi termín" (plan 10.7): intent + period → windows best by traditional rules.
 class ElectionScreen extends ConsumerStatefulWidget {
@@ -172,6 +173,7 @@ class _ElectionScreenState extends ConsumerState<ElectionScreen> {
       weekdays: _weekdays.length == 7 ? null : {..._weekdays},
     );
     final result = searchElection(q, book);
+    electionSearched(natal: _personal);
     setState(() {
       _result = result;
     });
@@ -257,10 +259,16 @@ class _WindowCard extends ConsumerWidget {
             TextButton.icon(
               icon: const Icon(Icons.blur_circular),
               label: Text(l.electionOpenChart),
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => ChartScreen(momentProfile(w.start, place, l.electionMomentName(fmtDateTime(a))))),
-              ),
+              onPressed: () {
+                chartOpened(ChartFrom.election);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    settings: const RouteSettings(name: '/chart'),
+                    builder: (_) => ChartScreen(momentProfile(w.start, place, l.electionMomentName(fmtDateTime(a)))),
+                  ),
+                );
+              },
             ),
             TextButton.icon(icon: const Icon(Icons.event), label: Text(l.electionCalendar), onPressed: onCalendar),
             // TODO(R3): "save as hypothesis" once the journal is in main.

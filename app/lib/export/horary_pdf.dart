@@ -8,11 +8,13 @@ import '../l10n/app_localizations.dart';
 import '../ui/format.dart';
 import '../ui/horary/horary_screens.dart' show horaryTimingText;
 import '../platform/share_bytes.dart';
+import '../telemetry.dart';
 
 /// One horary question as PDF. The question text goes in only when the user
 /// ticks it explicitly (plan 10.8, privacy).
 Future<void> shareHoraryPdf(AppLocalizations l, HoraryRecord r, HoraryJudgement j, ContentRepository content, {required bool includeText}) async {
   final bytes = await buildHoraryPdf(l, r, j, content, includeText: includeText);
+  shared('horary_pdf');
   await shareBytes(bytes, 'otazka-${r.id}.pdf', 'application/pdf', subject: l.horaryTopicName(r.topic ?? ''));
 }
 
