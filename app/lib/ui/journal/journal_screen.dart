@@ -18,6 +18,7 @@ import '../people_screen.dart' show Person, peopleProvider;
 import 'journal_format.dart';
 import 'rating_sheet.dart';
 import '../../platform/share_bytes.dart';
+import '../../telemetry.dart';
 
 /// Prediction journal of one profile (plan 10.3).
 class JournalScreen extends ConsumerWidget {
@@ -27,6 +28,7 @@ class JournalScreen extends ConsumerWidget {
 
   Future<void> _export(BuildContext context, Journal j) async {
     final subject = AppLocalizations.of(context).journalTitle;
+    shared('journal_csv');
     await shareBytes(utf8.encode(journalCsv(j)), 'denik-${profile.id}.csv', 'text/csv', subject: subject);
   }
 

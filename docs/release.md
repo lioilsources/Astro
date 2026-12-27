@@ -13,12 +13,19 @@ pushi, `release-ios.yml` a `release-android.yml` po tagu `v*` (skill `release-fl
    - Privacy Policy URL: `https://lioilsources.github.io/Astro/privacy.html`
    - Support URL: `https://lioilsources.github.io/Astro/support.html`
    - Marketing URL: `https://olin.now/astro`
-   - Ochrana soukromí: „Data Not Collected“.
+   - Ochrana soukromí (App Privacy v ASC i Data safety v Play): od vydání, které
+     poprvé posílá anonymní statistiky (`ol1n_telemetry`, `docs/telemetry.md`):
+     **Usage Data + Diagnostics, nepropojené s identitou, nesledování, šifrováno
+     při přenosu, nejde smazat (anonymní)**. Štítek se mění ve stejném vydání jako
+     první odeslání dat. Do té doby „Data Not Collected“.
 4. **Firebase**: Android appka `com.ol1n.astro` v projektu pro App Tester; její App ID
    jde do secretu `FIREBASE_ANDROID_APP_ID`.
 5. **Google Play**: appka `com.ol1n.astro`, upload key do secrets (workflow vytvoří
    `key.properties`). Účet je firemní, vydává se rovnou do produkce.
 6. **Secrets**: `Distribution/scripts/setup-gh-secrets.sh --repo lioilsources/Astro --app Astro`.
+   Anonymní statistiky potřebují navíc `TELEMETRY_KEY` a `TELEMETRY_HOST`
+   (`docs/telemetry.md`); bez nich je release build tichý a štítek soukromí
+   zůstává „Data Not Collected“.
 
 ## Před prvním vydáním rozhodnout a ověřit
 

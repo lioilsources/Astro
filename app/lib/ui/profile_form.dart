@@ -2,6 +2,7 @@ import 'package:astro_core/astro_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../data/places.dart';
 import '../data/profile.dart';
@@ -10,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import '../pair_state.dart';
 import '../state.dart';
 import 'format.dart';
+import '../telemetry.dart';
 
 class ProfileForm extends ConsumerStatefulWidget {
   final Profile? existing;
@@ -137,6 +139,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
     try {
       r = resolveMoment(b.moment, b.lon);
     } catch (e) {
+      Telemetry.errorShown('time_zone');
       setState(() => _error = '${l.fieldZone}: $e');
       return;
     }
@@ -155,6 +158,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
       );
     }
     await ref.read(profilesProvider.notifier).upsert(p);
+    profileSaved(isNew: widget.existing == null);
     if (mounted) Navigator.pop(context);
   }
 

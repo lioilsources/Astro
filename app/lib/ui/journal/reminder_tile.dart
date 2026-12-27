@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../../data/reminder.dart';
 import '../../journal_state.dart';
@@ -18,6 +19,7 @@ class ReminderTile extends ConsumerWidget {
 
     Future<void> apply(ReminderSettings next) async {
       final ok = await ref.read(reminderProvider.notifier).change(next, title: l.journalReminderTitle, body: l.journalReminderBody);
+      if (!ok) Telemetry.errorShown('reminder_denied');
       if (!ok && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.journalReminderDenied)));
       }
@@ -33,7 +35,10 @@ class ReminderTile extends ConsumerWidget {
         child: Text(l.journalReminderDesc(time)),
       ),
       value: s.enabled,
-      onChanged: (v) => apply(s.copyWith(enabled: v)),
+      onChanged: (v) {
+        if (v) Telemetry.feature('reminder');
+        apply(s.copyWith(enabled: v));
+      },
     );
   }
 }

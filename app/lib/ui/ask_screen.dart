@@ -12,6 +12,7 @@ import 'election_screen.dart';
 import 'entry_view.dart';
 import 'format.dart';
 import 'horary/horary_screens.dart';
+import '../telemetry.dart';
 
 /// Queries of plan 3.5: trait → chart ("co to vysvětluje?") and event → transits;
 /// horary questions (plan 10.8) as the third mode.
@@ -42,7 +43,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
         IconButton(
           tooltip: l.electionTitle,
           icon: const Icon(Icons.event_available),
-          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ElectionScreen())),
+          onPressed: () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/election'), builder: (_) => const ElectionScreen())),
         ),
       ]),
       body: profile == null
@@ -89,6 +90,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
     void run([String? q]) {
       if (content == null) return;
       if (q != null) _trait.text = q;
+      asked(AskMode.trait);
       setState(() => _answer = askTrait(_trait.text, ref.read(chartProvider(profile)), content));
     }
 
@@ -148,6 +150,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
         FilledButton(
           onPressed: () {
             final chart = ref.read(chartProvider(profile));
+            asked(AskMode.event);
             setState(() {
               _event = _computeEvent(chart, jdFromDateTimeUtc(_date.toUtc()));
             });
@@ -165,6 +168,7 @@ class _AskScreenState extends ConsumerState<AskScreen> {
             ActionChip(
               label: Text('${e.label} ${fmtDate(localOfJd(e.jdUt))}'),
               onPressed: () => setState(() {
+                asked(AskMode.event);
                 _date = localOfJd(e.jdUt);
                 _label.text = e.label;
                 _event = _computeEvent(ref.read(chartProvider(profile)), e.jdUt);

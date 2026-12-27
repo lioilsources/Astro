@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:astro_core/astro_core.dart';
 
 import '../platform/share_bytes.dart';
+import '../telemetry.dart';
 
 /// One calendar event of an election window.
 class IcsEvent {
@@ -63,5 +64,6 @@ String buildIcs(List<IcsEvent> events, {DateTime? now}) {
 
 /// Writes the calendar file and opens the share sheet.
 Future<void> shareIcs(List<IcsEvent> events, String subject) async {
+  shared('ics');
   await shareBytes(utf8.encode(buildIcs(events)), 'termin.ics', 'text/calendar', subject: subject);
 }

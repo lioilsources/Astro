@@ -11,6 +11,7 @@ import 'entry_view.dart';
 import 'format.dart';
 import 'people_screen.dart';
 import '../platform/background.dart';
+import '../telemetry.dart';
 
 String _date(CatalogEvent e) => '${e.day}. ${e.month}. ${e.year}';
 
@@ -51,7 +52,10 @@ class PersonScreen extends StatelessWidget {
           child: FilledButton.icon(
             icon: const Icon(Icons.auto_awesome),
             label: Text(l.personOpenChart),
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ChartScreen(person.profile))),
+            onPressed: () {
+              chartOpened(ChartFrom.person);
+              Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/chart'), builder: (_) => ChartScreen(person.profile)));
+            },
           ),
         ),
         Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 0), child: Text(l.personDefining, style: t.titleMedium)),

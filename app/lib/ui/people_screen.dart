@@ -190,7 +190,7 @@ class _PersonTile extends StatelessWidget {
       title: Text(p.name),
       subtitle: Text('$date · ${b.placeName ?? ''}\n${l.reliability}: ${l.reliabilityBadge(p.reliability)}'),
       isThreeLine: true,
-      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => PersonScreen(p))),
+      onTap: () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/person'), builder: (_) => PersonScreen(p))),
     );
   }
 }

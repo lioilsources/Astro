@@ -972,6 +972,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsAbout => 'O appce a zdrojích';
 
   @override
+  String get settingsStats => 'Anonymní statistiky';
+
+  @override
+  String get settingsStatsHint =>
+      'Které obrazovky a funkce se používají. Nikdy jména, data, časy ani místa narození, otázky ani deník. Pomáhá vylepšit appku.';
+
+  @override
   String get onboardingTitle => 'Než začneš';
 
   @override

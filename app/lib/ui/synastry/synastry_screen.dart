@@ -17,6 +17,7 @@ import '../wheel.dart';
 import 'pair_guide_tab.dart';
 import 'pair_names.dart';
 import 'pair_periods_tab.dart';
+import '../../telemetry.dart';
 
 /// Picks two saved profiles and the kind of relationship (plan 10.4);
 /// "Porovnat" saves the pair (plan R9 6.1) and opens it.
@@ -81,7 +82,10 @@ class _SynastryScreenState extends ConsumerState<SynastryScreen> {
                       final a = byId(first), b = byId(second), r = _relationship;
                       final nav = Navigator.of(context);
                       await ref.read(pairsProvider.notifier).add(a.id, b.id, r);
-                      nav.pushReplacement(MaterialPageRoute(builder: (_) => SynastryResultScreen(a, b, r)));
+                      synastryOpened(saved: false);
+                      nav.pushReplacement(
+                        MaterialPageRoute(settings: const RouteSettings(name: '/synastry_result'), builder: (_) => SynastryResultScreen(a, b, r)),
+                      );
                     },
               child: Text(l.synastryCompare),
             ),

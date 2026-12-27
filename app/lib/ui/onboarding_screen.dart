@@ -1,22 +1,38 @@
 import 'package:astro_core/content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../l10n/app_localizations.dart';
 import '../state.dart';
+import '../telemetry.dart';
 
 /// First launch: say that the reading contains shadow sides and hard topics,
 /// offer the gentle mode (plan 5.1). Default stays "show everything".
-class OnboardingScreen extends ConsumerWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  @override
+  void initState() {
+    super.initState();
+    showHome('onboarding');
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t = Theme.of(context).textTheme;
-    Future<void> done(bool gentle) => ref.read(settingsProvider.notifier).change(
-          (s) => s.copyWith(onboardingDone: true, hiddenTopics: gentle ? hardTopics.toSet() : const {}),
-        );
+    Future<void> done(bool gentle) {
+      if (gentle) Telemetry.feature('gentle_mode');
+      return ref.read(settingsProvider.notifier).change(
+            (s) => s.copyWith(onboardingDone: true, hiddenTopics: gentle ? hardTopics.toSet() : const {}),
+          );
+    }
     return Scaffold(
       body: SafeArea(
         child: ListView(

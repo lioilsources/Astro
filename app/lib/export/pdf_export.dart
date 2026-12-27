@@ -10,11 +10,13 @@ import '../l10n/app_localizations.dart';
 import '../logic/reading.dart';
 import 'pdf_blocks.dart';
 import '../platform/share_bytes.dart';
+import '../telemetry.dart';
 
 /// "Sdílet celý výklad": the unfiltered reading as PDF, without opening hidden
 /// passages on screen (plan 5.1). Meant to be handed to a therapist.
 Future<void> shareFullReading(BuildContext context, Profile profile, Chart chart, ContentRepository content) async {
   final bytes = await buildReadingPdf(AppLocalizations.of(context), profile, chart, content);
+  shared('chart_pdf');
   await shareBytes(bytes, 'vyklad-${profile.id}.pdf', 'application/pdf', subject: profile.name);
 }
 

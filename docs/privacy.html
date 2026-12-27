@@ -22,9 +22,9 @@
 </head>
 <body>
   <h1>Zásady ochrany soukromí</h1>
-  <p class="updated">Aktualizováno 19. prosince 2026 · <a href="#en">English below</a></p>
+  <p class="updated">Aktualizováno 27. prosince 2026 · <a href="#en">English below</a></p>
   <h2>Přehled</h2>
-  <p>Astro (<code>com.ol1n.astro</code>) je appka pro výpočet a výklad horoskopu od Oldřicha Vořechovského (ol1n). Nemá účty, reklamy, analytiku ani sledovací SDK. Appka nekomunikuje s žádným serverem.</p>
+  <p>Astro (<code>com.ol1n.astro</code>) je appka pro výpočet a výklad horoskopu od Oldřicha Vořechovského (ol1n). Nemá účty, reklamy ani sledovací SDK třetích stran. Jediné, co appka posílá ven, jsou anonymní statistiky používání (níže); dají se vypnout v Nastavení.</p>
   <h2>Co appka ukládá</h2>
   <ul>
     <li><strong>Profily:</strong> jméno, datum, čas a místo narození a události, které k profilu zapíšeš. Ukládají se jen v telefonu, v souboru šifrovaném klíčem z bezpečného úložiště systému (Keychain, Android Keystore).</li>
@@ -34,22 +34,31 @@
     <li><strong>Nastavení:</strong> filtr obsahu, systém domů a podobné volby, jen v telefonu.</li>
     <li><strong>Žádost o hodnocení:</strong> pár čísel, podle kterých appka pozná, kdy smí požádat o hodnocení v obchodě (den prvního spuštění, počet aktivních dní a otevřených horoskopů, den poslední žádosti a den, od kterého se žádat nemá). Jen v telefonu a bez vazby na profil. Samotný dialog patří App Storu nebo Google Play; co v něm klepneš, se nedozvíme.</li>
   </ul>
+  <h2>Anonymní statistiky</h2>
+  <p>Abychom věděli, které části appky se používají a kde lidé končí, posílá appka malé anonymní události o používání a o chybách na vlastní server autora (ne třetí straně, žádné reklamní ani analytické SDK). Například: appka se otevřela nebo odešla do pozadí, kterou obrazovku jsi viděl a jak dlouho, že se otevřel horoskop, uložil profil, položila otázka nebo sdílel soubor, které funkce už jsi někdy použil, a že se zobrazila chyba. K tomu verze appky, platforma (iOS/Android), jazyk a hrubá pásma (kolikáté spuštění, kolik dní od začátku měření).</p>
+  <ul>
+    <li><strong>Nikdy obsah:</strong> statistiky neobsahují jméno, datum, čas ani místo narození, bydliště, události, otázky, deník, vztahy, filtrovaná témata ani nic z výkladu. Jen to, <em>že</em> se něco stalo, a hodnoty z pevného seznamu.</li>
+    <li><strong>Bez identifikátoru:</strong> žádné ID zařízení, instalace ani reklamní ID. Každé spuštění má náhodné ID jen v paměti; neodeslané události čekají v telefonu a po odeslání se smažou. Události proto nejde přiřadit k tobě ani k tvému telefonu, a tedy ani dohledat a smazat na žádost.</li>
+    <li><strong>Žádné sledování</strong> napříč appkami ani weby, žádný prodej ani sdílení dat. Přenos je šifrovaný (HTTPS).</li>
+    <li><strong>Vypnutí:</strong> Nastavení → Anonymní statistiky. Vypnutím se hned smažou i dosud neodeslané události.</li>
+  </ul>
   <h2>Co appka neodesílá</h2>
-  <p>Výpočty i texty běží v telefonu. Data narození telefon neopouštějí. Appka nežádá o polohu, kontakty ani fotky; jediné oprávnění, o které může požádat, jsou oznámení pro připomínku deníku. Seznam míst je součástí appky.</p>
+  <p>Výpočty i texty běží v telefonu. Data narození, profily, deník ani otázky telefon neopouštějí. Appka nežádá o polohu, kontakty ani fotky; jediné oprávnění, o které může požádat, jsou oznámení pro připomínku deníku. Seznam míst je součástí appky.</p>
   <h2>Sdílení</h2>
-  <p>Když zvolíš „Sdílet celý výklad“ nebo export do kalendáře, appka vytvoří PDF nebo soubor kalendáře a předá ho systémové nabídce sdílení. Kam ho pošleš, rozhoduješ ty; appka sama nic neodesílá. Odkaz na linku pomoci jen otevře vytáčení telefonního čísla.</p>
+  <p>Když zvolíš „Sdílet celý výklad“ nebo export do kalendáře, appka vytvoří PDF nebo soubor kalendáře a předá ho systémové nabídce sdílení. Kam ho pošleš, rozhoduješ ty; appka sama soubor nikam neodesílá (statistiky zaznamenají jen, že se sdílelo a jaký druh souboru). Odkaz na linku pomoci jen otevře vytáčení telefonního čísla.</p>
   <h2>Děti</h2>
-  <p>Appka není určená dětem a vědomě od nikoho žádná data nesbírá.</p>
+  <p>Appka není určená dětem. Kromě anonymních statistik výše od nikoho žádná data nesbírá.</p>
   <h2>Smazání</h2>
   <p>Profil smažeš v appce (upravit profil → smazat). Odinstalování appky smaže všechna její data.</p>
   <h2>Kontakt</h2>
   <div class="box">Oldřich Vořechovský (ol1n)<br><a href="mailto:business@olin.now">business@olin.now</a></div>
   <hr id="en">
   <h1 lang="en">Privacy Policy</h1>
-  <p class="updated">Last updated: December 19, 2026</p>
+  <p class="updated">Last updated: December 27, 2026</p>
   <div lang="en">
-  <p>Astro (<code>com.ol1n.astro</code>) calculates and interprets horoscopes. It has no accounts, ads, analytics or tracking SDKs and does not talk to any server.</p>
-  <p>Profiles (name, birth date, time and place, and events you add) and settings are stored only on your device, in a file encrypted with a key kept in the system secure storage. Birth data never leaves the phone. The prediction journal (day ratings, tags, notes, hypotheses), saved pairs and horary questions are stored the same way. The only permission the app may ask for is notifications, for the optional local journal reminder. The app also keeps a few numbers that decide when it may ask for a store rating (the day of the first launch, the number of active days and opened charts, the day of the last request and a day since which it should not ask); they stay on the device and are not linked to a profile. The rating dialog belongs to the App Store or Google Play, and we do not learn what you tapped in it. "Share full reading" and calendar export create a PDF or calendar file and hand it to the system share sheet; you decide where it goes. The app is not directed at children and collects no data from anyone. Deleting a profile or uninstalling the app removes the data.</p>
+  <p>Astro (<code>com.ol1n.astro</code>) calculates and interprets horoscopes. It has no accounts, ads or third-party tracking SDKs. The only thing it sends is anonymous usage statistics (below), which you can turn off in Settings.</p>
+  <p>Profiles (name, birth date, time and place, and events you add) and settings are stored only on your device, in a file encrypted with a key kept in the system secure storage. Birth data never leaves the phone. The prediction journal (day ratings, tags, notes, hypotheses), saved pairs and horary questions are stored the same way. The only permission the app may ask for is notifications, for the optional local journal reminder. The app also keeps a few numbers that decide when it may ask for a store rating (the day of the first launch, the number of active days and opened charts, the day of the last request and a day since which it should not ask); they stay on the device and are not linked to a profile. The rating dialog belongs to the App Store or Google Play, and we do not learn what you tapped in it. "Share full reading" and calendar export create a PDF or calendar file and hand it to the system share sheet; you decide where it goes. The app is not directed at children and collects no data from anyone apart from the anonymous statistics below. Deleting a profile or uninstalling the app removes the data.</p>
+  <p><strong>Anonymous statistics.</strong> To learn which parts of the app are used and where people stop, the app sends small anonymous usage and error events to the author's own server (no third party, no advertising or analytics SDK): for example that the app opened or went to the background, which screen was shown and for how long, that a chart was opened, a profile saved, a question asked or a file shared, which features have ever been used and that an error was shown, plus the app version, platform, language and coarse bands (launch count, days since measuring began). They never contain a name, birth date, time or place, residence, events, questions, journal entries, relationships, filtered topics or anything from a reading. There is no device, install or advertising identifier: each launch has a random id kept only in memory, and unsent events wait on the phone and are deleted once sent. The events therefore cannot be linked to you or your phone, nor found and deleted on request. No tracking across apps or websites, no selling or sharing; transfer is encrypted (HTTPS). Turn it off in Settings → Anonymous statistics (Anonymní statistiky); turning it off also deletes unsent events at once.</p>
   <p>Contact: Oldřich Vořechovský (ol1n), <a href="mailto:business@olin.now">business@olin.now</a></p>
   </div>
 <footer><a href="index.html">Astro</a><a href="privacy.html">Soukromí / Privacy</a><a href="support.html">Podpora / Support</a></footer>

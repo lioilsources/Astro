@@ -11,6 +11,7 @@ import '../../state.dart';
 import '../chart/chart_screen.dart';
 import '../entry_view.dart';
 import '../format.dart';
+import '../../telemetry.dart';
 
 /// "Zeptej se" horary mode (plan 10.8): question text for the user only, topic
 /// from the closed list, whom it is about, the moment of confirmation and the
@@ -55,7 +56,7 @@ class _HoraryPanelState extends ConsumerState<HoraryPanel> {
         ),
       );
       if (show == true && mounted) {
-        await Navigator.push(context, MaterialPageRoute(builder: (_) => HoraryResultScreen(profile, first)));
+        await Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/horary_result'), builder: (_) => HoraryResultScreen(profile, first)));
       }
       return;
     }
@@ -63,10 +64,11 @@ class _HoraryPanelState extends ConsumerState<HoraryPanel> {
     try {
       final q = HoraryQuestion(jdUt: jdFromDateTimeUtc(now.toUtc()), place: profile.residencePlace, topic: _topic, person: _person);
       final j = await judgeHorary(q, book);
+      asked(AskMode.horary);
       final r = await ref.read(horaryLogProvider(profile.id).notifier).addQuestion(_text.text, j);
       if (!mounted) return;
       _text.clear();
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => HoraryResultScreen(profile, r, judgement: j)));
+      await Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/horary_result'), builder: (_) => HoraryResultScreen(profile, r, judgement: j)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -310,14 +312,18 @@ class HoraryResultView extends ConsumerWidget {
         TextButton.icon(
           icon: const Icon(Icons.blur_circular),
           label: Text(l.electionOpenChart),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => ChartScreen(
-                momentProfile(j.question.jdUt, place, l.electionMomentName(fmtDateTime(when))).copyWith(houseSystem: j.chart.houses.system),
+          onPressed: () {
+            chartOpened(ChartFrom.horary);
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                settings: const RouteSettings(name: '/chart'),
+                builder: (_) => ChartScreen(
+                  momentProfile(j.question.jdUt, place, l.electionMomentName(fmtDateTime(when))).copyWith(houseSystem: j.chart.houses.system),
+                ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ]),
     ]);
@@ -377,7 +383,7 @@ class HoraryLogScreen extends ConsumerWidget {
                   padding: const EdgeInsets.all(12),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     InkWell(
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HoraryResultScreen(profile, q))),
+                      onTap: () => Navigator.push(context, MaterialPageRoute(settings: const RouteSettings(name: '/horary_result'), builder: (_) => HoraryResultScreen(profile, q))),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('${fmtDateTime(q.createdAt.toLocal())} · ${l.horaryTopicName(q.topic ?? '')}', style: t.titleSmall),
                         if ((q.text ?? '').isNotEmpty) Text(q.text!, style: t.bodyMedium),

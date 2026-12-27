@@ -11,6 +11,7 @@ import '../ui/format.dart';
 import '../ui/synastry/pair_names.dart';
 import 'pdf_blocks.dart';
 import '../platform/share_bytes.dart';
+import '../telemetry.dart';
 
 /// "Sdílet průvodce" (plan R9 6.2): the guide and the periods as PDF, as shown
 /// under the current filter (owner decision 29: it goes to the other person).
@@ -18,6 +19,7 @@ Future<void> sharePairPdf(AppLocalizations l, PairNames names, PairGuide guide, 
     ContentFilter filter,
     {required Relationship relationship, required double now}) async {
   final bytes = await buildPairPdf(l, names, guide, timeline, content, filter, relationship: relationship, now: now);
+  shared('pair_pdf');
   await shareBytes(bytes, 'pruvodce-vztahem.pdf', 'application/pdf', subject: l.synastryPairTitle(names.first, names.second));
 }
 
